@@ -13,7 +13,7 @@ function AppButton({title, onPress, color="secondary"}) {
         <TouchableOpacity 
             style={[styles.button, {backgroundColor: colors[color]}]}
             onPress={onPress} >
-            <Text style={styles.text} >{title}</Text>         
+            <Text style={styles.text} >{title}</Text>        
         </TouchableOpacity>
     );
 }
