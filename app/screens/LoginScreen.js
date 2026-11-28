@@ -5,12 +5,10 @@ import {
     Image
  } from 'react-native';
 
-import { Formik } from 'formik';
 import * as Yup from 'yup';
 
-import AppButton from '../components/AppButton';
-import AppTextInput from '../components/AppTextInput';
-import ErrorMessage from '../components/ErrorMessage';
+import { AppForm, AppFormField, SubmitButton } from '../components/form'
+
 
 
 const validationSchema = Yup.object().shape({
@@ -25,42 +23,30 @@ function LoginScreen(props) {
                 source={require('../assets/logo2.png')} 
                 style={styles.logo}
             />
-            <Formik
+            <AppForm
                 initialValues={{ email:'', password:'' }}
                 validationSchema={validationSchema}
                 onSubmit={values => console.log(values)}  // function that sends the form values to the backend
             >
-                {({ handleChange, handleSubmit, errors, setFieldTouched, touched }) => 
-                    (
-                        <>
-                            <AppTextInput 
-                                icon="email"
-                                placeholder="Email"
-                                autoCapitalize="none"
-                                autoCorrect={false}
-                                keyboardType="email-address"
-                                onChangeText={handleChange("email")}
-                                onBlur={() => setFieldTouched("email")}
-                            />
-                            <ErrorMessage error={errors.email} visible={touched.email}/>
-                            <AppTextInput
-                                icon="lock"
-                                placeholder="Password"
-                                autoCapitalize="none"
-                                autoCorrect={false}
-                                textContentType="password"
-                                onChangeText={handleChange("password")}
-                                secureTextEntry
-                            />
-                            <ErrorMessage error={errors.password} visible={touched.password}/>
-                            <AppButton
-                                title="login"
-                                onPress={handleSubmit}
-                            />
-                        </>
-                    )
-                }
-            </Formik>
+                <AppFormField
+                    icon="email"
+                    placeholder="Email"
+                    autoCapitalize="none"
+                    name="email"
+                    autoCorrect={false}
+                    keyboardType="email-address"
+                />
+                <AppFormField
+                    icon="lock"
+                    placeholder="Password"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    name="password"
+                    textContentType="password"
+                    secureTextEntry
+                />
+                <SubmitButton title="login" />
+            </AppForm>
 
         </>
     );
