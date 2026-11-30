@@ -14,7 +14,7 @@ import Screen from './Screen';
 
 const menuItems = [
     {
-        title: "My listings",
+        title: "My Applications",
         icon: {
             name : "format-list-bulleted",
             backgroundColor: colors.primary,
