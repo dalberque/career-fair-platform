@@ -8,7 +8,7 @@ import {
 import * as Yup from 'yup';
 
 import { AppForm, AppFormField, SubmitButton } from '../components/form'
-
+import Screen from './Screen';
 
 
 const validationSchema = Yup.object().shape({
@@ -18,7 +18,7 @@ const validationSchema = Yup.object().shape({
 
 function LoginScreen(props) {
     return (
-        <>
+        <Screen>
             <Image 
                 source={require('../assets/logo2.png')} 
                 style={styles.logo}
@@ -48,7 +48,7 @@ function LoginScreen(props) {
                 <SubmitButton title="login" />
             </AppForm>
 
-        </>
+        </Screen>
     );
 }
 

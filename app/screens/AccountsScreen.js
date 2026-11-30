@@ -6,10 +6,11 @@ import {
     FlatList,
  } from 'react-native';
 
-import ListItem from '../components/ListItem';
 import colors from '../config/colors';
 import Icon from '../components/Icon';
+import ListItem from '../components/ListItem';
 import ListItemSeparator from '../components/ListItemSeparator';
+import Screen from './Screen';
 
 const menuItems = [
     {
@@ -31,7 +32,7 @@ const menuItems = [
 
 function AccountsScreen(props) {
     return (
-        <>
+        <Screen>
             <View style={styles.container} >
                 <ListItem
                     title="Albert Safi"
@@ -64,7 +65,7 @@ function AccountsScreen(props) {
                     <Icon name="logout" backgroundColor="#ffe66d" />
                 }
             />
-        </>
+        </Screen>
     );
 }
 

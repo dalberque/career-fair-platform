@@ -3,7 +3,9 @@ import {
     View, 
     Image, 
     StyleSheet, 
-    useWindowDimensions 
+    Text,
+    useWindowDimensions,
+    TouchableWithoutFeedback 
 } from 'react-native';
 
 import AppText from '../components/AppText';
@@ -13,7 +15,7 @@ import AppCard from '../components/AppCard';
 
 const RADIUS = 32;
 
-function WelcomeScreen() {
+function WelcomeScreen({ navigation }) {
   const { height } = useWindowDimensions();
 
   return (
@@ -25,10 +27,11 @@ function WelcomeScreen() {
         blurRadius={5}
       />
     <AppCard style={styles.card}>
-        <AppText style={styles.text}> Find Your next </AppText><AppText style={styles.text}> Opportunity </AppText>
-        <AppButton title="Get Started" color="blue"/>
-        <AppText style={styles.text}> Already have an account? </AppText>
-        <AppButton title="Login" color="gray"/>
+        <AppText style={styles.text}> Find Your next </AppText>
+        <AppText  style={styles.text}> Opportunity </AppText>
+        <AppButton title="Login" color="blue" onPress={()=> navigation.navigate('Login')} />
+        <AppText> Do not have an account? </AppText>
+        <AppButton title="register"  onPress={()=> navigation.navigate('Register')} />
     </AppCard>
     <View style={styles.logoContainer} >
         <Image style={styles.logo} source={require('../assets/logo2.png')} />
@@ -62,6 +65,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
   },
+
 });
 
 export default WelcomeScreen;

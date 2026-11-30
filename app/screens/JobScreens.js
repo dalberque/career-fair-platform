@@ -10,6 +10,7 @@ import JobCard from '../components/JobCard';
 import AppHeader from '../components/AppHeader';
 import ListItem from '../components/ListItem';
 import AppCard from '../components/AppCard';
+import Screen from './Screen';
 
 const jobsAdvert = [
     {
@@ -24,7 +25,7 @@ const jobsAdvert = [
 
 function JobScreens(props) {
     return (
-        <View>
+        <Screen>
             <AppHeader />
             <JobCard />
             <FlatList
@@ -42,7 +43,7 @@ function JobScreens(props) {
                 
                 }
             />
-        </View>
+        </Screen>
     );
 }
 
